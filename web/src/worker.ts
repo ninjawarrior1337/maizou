@@ -23,11 +23,14 @@ scope.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       initialized ??= init();
       await initialized;
 
-      upscaler?.free();
-      upscaler =
+      // Load first, then release the previous model: a failed load leaves the
+      // old upscaler usable instead of a freed pointer behind.
+      const next =
         request.type === "load"
           ? await WebUpscaler.load(new Uint8Array(request.model), request.backend)
           : await WebUpscaler.loadDefault(request.backend);
+      upscaler?.free();
+      upscaler = next;
       post({
         id: request.id,
         ok: true,
