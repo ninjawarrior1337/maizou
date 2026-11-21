@@ -1,0 +1,8 @@
+# Enable wasm SIMD for the browser build. macerator (Burn flex) gates its
+# vectorized kernels on `cfg!(target_feature = "simd128")`, so the feature has
+# to be set at compile time as well as through `burn/simd`.
+#
+# Only `simd128` is enabled: every browser that supports WebAssembly SIMD
+# understands it, while `relaxed-simd` is still newer.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]

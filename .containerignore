@@ -1,0 +1,15 @@
+.git
+.gitignore
+.containerignore
+target
+result
+dist
+output
+output-wgpu
+models
+*.pth
+*.safetensors
+__pycache__
+web/node_modules
+web/dist
+web/src/wasm

@@ -1,0 +1,33 @@
+[package]
+name = "maizou"
+description = "Real-ESRGAN (SRVGGNetCompact + RRDBNet) inference with the Burn framework"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+burn.workspace = true
+half.workspace = true
+image.workspace = true
+pytorch-reader.workspace = true
+safetensors.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "inference"
+harness = false
+
+[features]
+default = ["wgpu", "flex"]
+# Auto-selecting wgpu backend (GPU via the platform's graphics API).
+wgpu = ["burn/wgpu"]
+# Browser WebGPU backend, used by the wasm front-end.
+webgpu = ["burn/webgpu"]
+# Portable SIMD CPU backend (multi-threaded via rayon + macerator SIMD).
+flex = ["burn/flex", "burn/rayon", "burn/simd"]
+
+[lints]
+workspace = true

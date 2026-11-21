@@ -1,0 +1,12 @@
+/target
+/output*
+/models/*.pth
+/models/*.safetensors
+# Converted at build time by scripts/fetch-web-model.sh, not tracked.
+/crates/maizou-web/assets/*.safetensors
+/result
+/dist
+__pycache__/
+/web/node_modules
+/web/dist
+/web/src/wasm

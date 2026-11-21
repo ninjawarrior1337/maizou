@@ -1,0 +1,24 @@
+[package]
+name = "maizou-ui"
+description = "GPUI Kit desktop front-end for maizou"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+burn.workspace = true
+dirs.workspace = true
+maizou = { workspace = true, default-features = false }
+gpui-kit = { workspace = true, features = ["component", "assets"] }
+image.workspace = true
+tokio.workspace = true
+ureq.workspace = true
+
+[features]
+default = ["wgpu", "flex"]
+wgpu = ["maizou/wgpu", "burn/wgpu"]
+flex = ["maizou/flex", "burn/flex"]
+
+[lints]
+workspace = true

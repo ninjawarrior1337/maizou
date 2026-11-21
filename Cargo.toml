@@ -1,0 +1,49 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/maizou",
+    "crates/maizou-cli",
+    "crates/maizou-ui",
+    "crates/maizou-web",
+]
+# Keep the heavy GPUI and WebGPU/wasm builds out of plain `cargo build`/`cargo test`.
+default-members = ["crates/maizou", "crates/maizou-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1"
+burn = { version = "0.22.1", default-features = false, features = ["std"] }
+clap = { version = "4", features = ["derive"] }
+criterion = "0.8"
+dirs = "6"
+gpui-kit = "0.10.0"
+half = "2"
+image = { version = "0.25", features = ["png", "jpeg", "webp", "bmp", "tiff"] }
+pytorch-reader = "0.22.1"
+safetensors = "0.7"
+tokio = { version = "1", features = ["sync"] }
+ureq = "3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+console_error_panic_hook = "0.1"
+getrandom = { version = "0.4", features = ["wasm_js"] }
+
+maizou = { path = "crates/maizou" }
+
+[profile.release]
+opt-level = 3
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_lifetimes = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "deny", priority = -1 }
+
+[workspace.lints.clippy]
+pedantic = { level = "deny", priority = -1 }

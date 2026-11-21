@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Maizou
+GenericName=Image Upscaler
+Comment=Upscale images with Real-ESRGAN
+Exec=maizou-ui
+Icon=maizou
+Terminal=false
+Categories=Graphics;2DGraphics;
+Keywords=upscale;upscaler;image;esrgan;super-resolution;

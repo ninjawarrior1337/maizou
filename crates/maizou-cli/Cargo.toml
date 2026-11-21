@@ -1,0 +1,25 @@
+[package]
+name = "maizou-cli"
+description = "Command line upscaler built on maizou"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "maizou"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+burn.workspace = true
+maizou = { workspace = true, default-features = false }
+clap.workspace = true
+image.workspace = true
+
+[features]
+default = ["wgpu", "flex"]
+wgpu = ["maizou/wgpu", "burn/wgpu"]
+flex = ["maizou/flex", "burn/flex"]
+
+[lints]
+workspace = true

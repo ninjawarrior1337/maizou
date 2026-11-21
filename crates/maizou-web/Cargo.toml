@@ -1,0 +1,32 @@
+[package]
+name = "maizou-web"
+description = "WebAssembly bindings that run maizou inference in the browser through WebGPU"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+anyhow.workspace = true
+burn.workspace = true
+image.workspace = true
+maizou = { workspace = true, default-features = false, features = ["webgpu"] }
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+console_error_panic_hook.workspace = true
+
+# Burn's `rand` dependency needs an entropy source on wasm32-unknown-unknown.
+[target.'cfg(target_family = "wasm")'.dependencies]
+getrandom.workspace = true
+
+[features]
+default = ["webgpu", "flex"]
+# Browser GPU inference through WebGPU.
+webgpu = ["burn/webgpu", "maizou/webgpu"]
+# Single-threaded CPU fallback (Burn's flex backend) with wasm SIMD.
+flex = ["burn/flex", "burn/simd"]
+
+[lints]
+workspace = true
