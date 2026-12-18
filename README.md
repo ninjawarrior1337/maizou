@@ -303,8 +303,9 @@ cargo run -p maizou-cli -- convert models/RealESRGAN_x4plus.pth
 Build and run the app:
 
 ```bash
-rustup target add wasm32-unknown-unknown   # once
-npm --prefix web install                   # installs wasm-pack and the Solid toolchain
+# needs wasm-pack and the wasm32-unknown-unknown target (both provided by `nix develop`)
+rustup target add wasm32-unknown-unknown   # once, without nix
+npm --prefix web install                   # installs the Solid toolchain
 npm --prefix web run dev                   # fetches the model, builds the wasm module, serves :5173
 just web                                   # production build in web/dist
 ```

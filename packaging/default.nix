@@ -60,6 +60,12 @@ rustPlatform.buildRustPackage {
 
   buildInputs = runtimeLibs ++ [ wayland-protocols ];
 
+  # cargo-setup-hook exports AWS_LC_SYS_USE_SYSTEM=1, but no system AWS-LC is
+  # provided; let aws-lc-sys (via ureq's rustls) build its bundled copy.
+  preBuild = ''
+    unset AWS_LC_SYS_USE_SYSTEM
+  '';
+
   # The tests load PyTorch checkpoints and run GPU inference; packaging only
   # needs the two binaries.
   doCheck = false;
