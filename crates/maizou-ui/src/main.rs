@@ -13,7 +13,8 @@ mod themes;
 mod ui;
 
 use gpui_kit::{
-    App, AppContext as _, Bounds, TitlebarOptions, WindowBounds, WindowOptions, px, size,
+    App, AppContext as _, Bounds, TaskExt as _, TitlebarOptions, WindowBounds, WindowOptions, px,
+    size,
 };
 
 use crate::app::MaizouApp;
@@ -39,7 +40,7 @@ fn main() {
                 cx,
                 |window, cx| cx.new(|cx| MaizouApp::new(window, cx)),
             )
-            .expect("failed to open the main window");
+            .detach_and_log_err(cx);
 
             cx.activate(true);
         });
